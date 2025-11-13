@@ -13,6 +13,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        zombieRB.velocity = Vector2.left * speed;
+        zombieRB.linearVelocity = Vector2.left * speed;
     }
 }
