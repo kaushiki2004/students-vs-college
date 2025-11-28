@@ -1,34 +1,43 @@
-using System.Threading;
-using UnityEditor.Callbacks;
+using Unity.AppUI.Core;
 using UnityEngine;
 
 public class AmmoFire : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private GameObject enemy;
     private Rigidbody2D rb;
-    public float force;
-    private float timer;
-    void Start()
+    private Transform target;
+    public float force = 5f;
+    float timer;
+
+    void Awake() => rb = GetComponent<Rigidbody2D>();
+
+    public void Init(Transform t, float shotForce)
     {
-        rb = GetComponent<Rigidbody2D>();
-        enemy = GameObject.FindGameObjectsWithTag("enemy")[0];
+        target = t;
+        force = shotForce;
+        if (target ==null) return;
 
-        Vector2 direction = enemy.transform.position - transform.position;
-        rb.linearVelocity = new Vector2(direction.x, direction.y).normalized * force;
+        Vector2 direction = (Vector2)(target.position - transform.position);
+        rb.linearVelocity = direction.normalized * force;
 
-        float rot = Mathf.Atan2(-direction.y, -direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, rot);
+        float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, rotation);
     }
 
-    // Update is called once per frame
     void Update()
     {
         timer += Time.deltaTime;
+        if (timer >= 5f) Destroy(gameObject);
+    }
 
-        if (timer >= 5.0f)
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("enemy")) return;
+        var eh = other.GetComponent<ManageEnemyHealth>();
+        if (eh != null)
         {
+            eh.TakeDamage(50f);
             Destroy(gameObject);
         }
     }
+
 }
