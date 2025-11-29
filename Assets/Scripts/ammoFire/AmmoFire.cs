@@ -6,6 +6,8 @@ public class AmmoFire : MonoBehaviour
     private Rigidbody2D rb;
     private Transform target;
     public float force = 5f;
+
+    public AudioClip hitSoundClip;
     float timer;
 
     void Awake() => rb = GetComponent<Rigidbody2D>();
@@ -36,6 +38,13 @@ public class AmmoFire : MonoBehaviour
         if (eh != null)
         {
             eh.TakeDamage(50f);
+            AudioSource enemyAudioSource = eh.GetComponent<AudioSource>();
+
+            // 3. Use PlayOneShot() to play the specific clip without interruption
+            if (enemyAudioSource != null && hitSoundClip != null)
+            {
+                AudioSource.PlayClipAtPoint(hitSoundClip, transform.position);
+            }
             Destroy(gameObject);
         }
     }

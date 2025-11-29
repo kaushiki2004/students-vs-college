@@ -211,3 +211,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoFire
   force: 5
+  hitSoundClip: {fileID: 8300000, guid: b2f7ddeda7f6648fd867b6ff6f211521, type: 3}

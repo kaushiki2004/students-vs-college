@@ -7,11 +7,15 @@ public class spawnEnemy : MonoBehaviour
     public GameObject EnemyPrefab;
 
     [Header("Level → Count rule")]
-    public int baseCount = 5;           // Level 1 starts at 5
+    public int baseCount = 3;           // Level 1 starts at 3 enemies
     public int perLevelIncrement = 3;   // +3 per level
 
     [Header("Pacing")]
     public float timeBetweenSpawns = 0.6f;
+
+    [Header("Spawn Position (Method 2)")]
+    public float minY = -4f;
+    public float maxY = 4f;
 
     int currentLevel = 1;
     bool isSpawning;
@@ -49,9 +53,12 @@ public class spawnEnemy : MonoBehaviour
 
     void SpawnOne()
     {
-        // Temporary: spawn at this spawner’s position.
-        // We’ll make this random in Step B.
         if (EnemyPrefab == null) return;
-        Instantiate(EnemyPrefab, transform.position, Quaternion.identity);
+
+        float x = transform.position.x;                    // fixed X (right edge)
+        float y = Random.Range(minY, maxY);                // random Y in range
+
+        Vector3 spawnPos = new Vector3(x, y, 0f);
+        Instantiate(EnemyPrefab, spawnPos, Quaternion.identity);
     }
 }
