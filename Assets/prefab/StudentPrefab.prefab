@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7155684052147296177}
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AmmoInstantiate
   range: {fileID: 6067449580361806107}
   origin: {fileID: 1401003043041451455}
-  ammoPrefab: {fileID: 9063318624227203812, guid: 2d589e0a8f32b4155ae88e2c7998c333, type: 3}
+  ammoPrefab: {fileID: 9063318624227203812, guid: aafb2fc77fe2643b2a1fa49ae73f1ff9, type: 3}
   fireRate: 1
   projectileForce: 5
 --- !u!114 &6067449580361806107

@@ -18,15 +18,7 @@ public class towerController : MonoBehaviour
 
     private int remainingTowers;
 
-    public LayerMask towerLayer;  // add this at top with other fields
-
-    bool IsSpotBlocked(Vector3 pos)
-    {
-        float radius = 0.5f; // adjust based on your tower size
-        // Check if there's already a tower in this circle
-        var hit = Physics2D.OverlapCircle(pos, radius, towerLayer);
-        return hit != null;
-    }
+    
     void Start()
     {
         if (cam == null)
@@ -72,12 +64,7 @@ public class towerController : MonoBehaviour
     {
         if (towerPrefab == null) return;
 
-        // Optional: prevent overlapping towers
-        if (IsSpotBlocked(worldPos))
-        {
-            Debug.Log("Cannot place tower here, spot is blocked.");
-            return;
-        }
+
 
         Instantiate(towerPrefab, worldPos, Quaternion.identity);
 

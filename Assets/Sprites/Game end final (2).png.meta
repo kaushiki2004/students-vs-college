@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a7404dee738874e489fae0f4c06f5ba1
+guid: cbbe4b2787f9e4252b14ac8390a1b951
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4471962835297859953
-    second: Retro Pixelated $100 Bill_0
+      213: 3198618256014128831
+    second: Game end final (2)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Retro Pixelated $100 Bill_0
+      name: Game end final (2)_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1536
-        height: 1024
+        width: 2048
+        height: 2048
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f868259ae7560f1c0800000000000000
-      internalID: -4471962835297859953
+      spriteID: fb63dc95b56c36c20800000000000000
+      internalID: 3198618256014128831
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Retro Pixelated $100 Bill_0: -4471962835297859953
+      Game end final (2)_0: 3198618256014128831
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
